@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Starter brand palette: replace tokens after final Figma approval. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+ --color-primary: var(--brand-primary);
+ --color-primary-dark: var(--brand-primary-dark);
+ --color-accent: var(--brand-accent);
+ --color-ink: var(--text-primary);
+ --color-ink-soft: var(--text-secondary);
+ --color-surface: var(--surface-muted);
+ --color-border: var(--border-default);
+ --color-footer: var(--footer-background);
+ --font-sans: var(--font-cairo), var(--font-inter), sans-serif;
+}
+:root {
+ --brand-primary: #146b57;
+ --brand-primary-dark: #0d4c3e;
+ --brand-accent: #d4aa55;
+ --text-primary: #142b28;
+ --text-secondary: #5f716b;
+ --surface-muted: #f3f7f5;
+ --border-default: #e3ebe7;
+ --footer-background: #102d27;
+}
+@layer base {
+ * { box-sizing: border-box; }
+ html { scroll-behavior: smooth; }
+ body { background: #fff; color: var(--text-primary); -webkit-font-smoothing: antialiased; }
+ button, a { -webkit-tap-highlight-color: transparent; }
+}
+@utility container-page {
+ width: 100%; max-width: 1390px; margin-inline: auto; padding-inline: 1rem;
+ @media (min-width: 640px) { padding-inline: 1.5rem; }
+ @media (min-width: 1024px) { padding-inline: 2rem; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+
+/* JARY Custom Scrollbar */
+.jary-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #20aaa6 transparent;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Chrome, Edge, Safari */
+.jary-scrollbar::-webkit-scrollbar {
+  width: 5px;
 }
+
+.jary-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jary-scrollbar::-webkit-scrollbar-thumb {
+  background: #20aaa6;
+  border-radius: 999px;
+}
+
+.jary-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #168f8b;
+}
+
+.jary-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+

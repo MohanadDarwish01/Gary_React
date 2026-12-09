@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "src/components/layout/footer.jsx", "src/i18n/dictionaries.js", "src/i18n/config.js", "src/components/layout/language-switcher.jsx", "src/app/[lang]/layout.jsx", "src/app/[lang]/page.jsx", "src/components/ui/button.jsx"  ],
   "exclude": ["node_modules"]
 }

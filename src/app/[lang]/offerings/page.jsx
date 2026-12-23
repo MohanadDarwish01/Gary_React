@@ -4,25 +4,18 @@ import { notFound } from "next/navigation";
 
 import { isLocale } from "@/i18n/config";
 
-// Page components
-import { OfferingsHero } from "@/components/offerings/offerings-hero";
-import { OfferingsFilters } from "@/components/offerings/offerings-filters";
-import { OfferingsResults } from "@/components/offerings/offerings-results";
-
-// Global UI
 import { SearchBar } from "@/components/ui/search-bar";
 
-// Data and filtering
-import { offerings } from "@/data/offerings";
-import { filterOfferings } from "@/lib/offerings";
+import { getOfferings } from "@/features/offerings/api/offerings-service";
+import { OfferingsHero } from "../../../features/offerings/components/listing/offerings-hero";
+import { OfferingsFilters } from "../../../features/offerings/components/listing/offerings-filters";
+import { OfferingsResults } from "../../../features/offerings/components/listing/offerings-results";
 
 // SEO metadata
 export async function generateMetadata({ params }) {
   const { lang } = await params;
 
-  if (!isLocale(lang)) {
-    return {};
-  }
+  if (!isLocale(lang)) return {};
 
   return {
     title:
@@ -33,11 +26,11 @@ export async function generateMetadata({ params }) {
     description:
       lang === "ar"
         ? "اكتشف أحدث الطروحات العقارية والمشروعات الاستثمارية على منصة جاري."
-        : "Explore the latest real estate offerings and investment opportunities on JARY.",
+        : "Explore the latest real estate offerings on JARY.",
   };
 }
 
-// Normalize URL search parameters
+// Normalize URL filters
 function normalizeSearchParams(params = {}) {
   return Object.fromEntries(
     Object.entries(params).map(([key, value]) => [
@@ -49,7 +42,52 @@ function normalizeSearchParams(params = {}) {
   );
 }
 
-// Page
+// Async results component
+async function OfferingsResultsContent({
+  locale,
+  searchParams,
+}) {
+  const rawParams = await searchParams;
+
+  const filters = normalizeSearchParams(rawParams);
+
+  // Data source is managed by the Offerings Service.
+  const result = await getOfferings({
+    ...filters,
+    perPage: 6,
+  });
+
+  return (
+    <OfferingsResults
+      locale={locale}
+      offerings={result.data}
+      counts={result.counts}
+      activeType={result.activeType}
+      pagination={result.pagination}
+      searchParams={filters}
+    />
+  );
+}
+
+// Loading skeleton
+function ResultsSkeleton() {
+  return (
+    <div className="min-w-0 animate-pulse">
+      <div className="mb-7 h-11 rounded-xl bg-gray-100" />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, index) => (
+          <div
+            key={index}
+            className="h-[340px] rounded-[20px] bg-gray-100"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Main Offerings page
 export default async function OfferingsPage({
   params,
   searchParams,
@@ -60,52 +98,13 @@ export default async function OfferingsPage({
     notFound();
   }
 
-  const rawSearchParams = await searchParams;
-  const filters = normalizeSearchParams(rawSearchParams);
-
-  const isArabic = lang === "ar";
-
-  // First apply search and sidebar filters
-  const filteredByControls = filterOfferings(offerings, {
-    ...filters,
-    type: "",
-  });
-
-  // Active offering category
-  const activeType = ["investment", "units"].includes(
-    filters.type
-  )
-    ? filters.type
-    : "all";
-
-  // Apply selected tab
-  const filteredOfferings =
-    activeType === "all"
-      ? filteredByControls
-      : filteredByControls.filter(
-          (offering) => offering.type === activeType
-        );
-
-  // Counts for tabs
-  const counts = {
-    all: filteredByControls.length,
-
-    investment: filteredByControls.filter(
-      (offering) => offering.type === "investment"
-    ).length,
-
-    units: filteredByControls.filter(
-      (offering) => offering.type === "units"
-    ).length,
-  };
-
   return (
     <div className="min-h-screen pt-[80px] lg:pt-[90px]">
 
-      {/* ================= HERO ================= */}
+      {/* Hero */}
       <OfferingsHero locale={lang} />
 
-      {/* ================= SEARCH BAR ================= */}
+      {/* Search */}
       <div className="relative z-20 mx-auto -mt-9 w-full max-w-[1440px] px-5 sm:-mt-10 sm:px-8 lg:px-10">
         <div className="mx-auto w-full max-w-[650px] lg:me-[8%]">
           <Suspense
@@ -122,16 +121,14 @@ export default async function OfferingsPage({
         </div>
       </div>
 
-      {/* ================= OFFERINGS CONTENT ================= */}
+      {/* Offerings content */}
       <section className="relative mx-auto w-full max-w-[1440px] px-5 pb-20 pt-12 sm:px-8 lg:px-10 lg:pb-28 lg:pt-16">
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[350px_minmax(0,1fr)] xl:gap-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[300px_minmax(0,1fr)] xl:gap-10">
 
-          {/* ================= FILTER SIDEBAR ================= */}
-          <aside className="min-w-0 self-start lg:sticky lg:top-[90px] lg:z-20">
-
-            <div className="jary-scrollbar lg:max-h-[calc(100dvh-130px)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[24px]">
-
+          {/* Sticky filters */}
+          <aside className="min-w-0 self-start lg:sticky lg:top-[86px] lg:z-20">
+            <div className="jary-scrollbar lg:max-h-[calc(100dvh-104px)] lg:overflow-y-auto lg:overscroll-contain lg:rounded-[24px]">
               <Suspense
                 fallback={
                   <div className="h-[450px] animate-pulse rounded-3xl bg-gray-100" />
@@ -139,24 +136,19 @@ export default async function OfferingsPage({
               >
                 <OfferingsFilters locale={lang} />
               </Suspense>
-
             </div>
           </aside>
 
-          {/* ================= RESULTS ================= */}
+          {/* Results */}
           <div className="min-w-0">
-
-            <OfferingsResults
-              locale={lang}
-              offerings={filteredOfferings}
-              counts={counts}
-              activeType={activeType}
-              searchParams={filters}
-            />
-
-            {/* Step 5: Pagination will go here */}
-
+            <Suspense fallback={<ResultsSkeleton />}>
+              <OfferingsResultsContent
+                locale={lang}
+                searchParams={searchParams}
+              />
+            </Suspense>
           </div>
+
         </div>
       </section>
     </div>

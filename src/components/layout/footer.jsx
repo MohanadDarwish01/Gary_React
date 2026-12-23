@@ -149,13 +149,15 @@ function FooterNewsletter({ locale, t }) {
         <div className="mt-7 flex justify-start">
           <button
             type="submit"
-            className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-[#061F1D] p-[7px] pe-6 text-sm font-bold text-white transition-all duration-300 hover:bg-[#12413D]"
+            className="group inline-flex min-h-[52px] items-center gap-3 rounded-full bg-[#061F1D] p-[7px] ps-6 text-sm font-bold text-white transition-all duration-300 hover:bg-[#12413D]"
           >
+
+            {t.subscribe}
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#061F1D] transition-transform group-hover:scale-105">
               <Arrow size={21} />
             </span>
 
-            {t.subscribe}
+
           </button>
         </div>
 
@@ -265,19 +267,29 @@ export function Footer({ locale = "ar" }) {
 
           {/* Brand */}
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-            <Link
+            {/* <Link
               href={`/${locale}`}
               aria-label="JARY Home"
               className="inline-flex items-center"
             >
               <Image
                 src="/assets/images/jary-logo.png"
-                alt="JARY"
-                width={160}
-                height={65}
-                className="h-auto w-[140px] object-contain xl:w-[160px]"
+                alt=""
+                fill
+                sizes="100vw"
+                loading="eager"
+                className="object-cover"
               />
-            </Link>
+            </Link> */}
+
+             <Image
+                src="/assets/images/jary-logo.png"
+                alt=""
+                fill
+                sizes="100px"
+                loading="eager"
+                className="!w-[100px] object-cover"
+              />
 
             <p className="mt-7 max-w-[365px] text-[15px] leading-[1.9] xl:text-[18px]">
               {t.description}

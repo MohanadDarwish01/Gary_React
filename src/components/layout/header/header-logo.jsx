@@ -1,21 +1,15 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
-export function HeaderLogo({ locale }) {
+export function HeaderLogo({ locale = "ar" }) {
   return (
-    <Link
-      href={`/${locale}`}
-      aria-label="JARY Home"
-      className="flex shrink-0 items-center w-[120px] lg:w-[140px]"
-    >
+    <Link href={`/${locale}`} aria-label="JARY Home">
       <Image
         src="/assets/images/jary-logo.png"
-        alt="JARY Logo"
-        width={140}
-        height={55}
-        priority
-        className="block h-auto w-[120px] object-contain lg:w-[140px]"
+        alt="JARY"
+        width={150}
+        height={60}
+        className="h-auto w-[130px] object-contain sm:w-[150px]"
       />
     </Link>
   );

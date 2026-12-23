@@ -6,7 +6,7 @@ export function HeroMedia({ locale = "ar", videoUrl }) {
   const isArabic = locale === "ar";
 
   return (
-     <div className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden">
 
       {/* City image */}
       <Image
@@ -15,9 +15,8 @@ export function HeroMedia({ locale = "ar", videoUrl }) {
         fill
         priority
         sizes="(max-width: 1024px) 100vw, 55vw"
-        className={`object-contain ${
-          isArabic ? "object-left-top" : "object-left-top -scale-x-100"
-        }`}
+        className={`object-contain ${isArabic ? "object-left-top" : "object-left-top -scale-x-100"
+          }`}
       />
 
       {/* Play video */}

@@ -11,7 +11,7 @@ import { developers } from "@/data/developers";
 import { projects } from "@/data/projects";
 
 import { UnitsSection } from "@/components/sections/units-section";
-import { nearbyUnits } from "@/data/units";
+import { nearbyUnits } from "@/features/units/data/nearby-units";
 
 import { PromotionsSection } from "@/components/sections/promotions-section";
 import { promotions } from "@/data/promotions";

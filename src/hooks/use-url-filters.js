@@ -50,7 +50,10 @@ export function useUrlFilters(fields) {
       nextValues
     );
 
-    router.push(`${pathname}${query ? `?${query}` : ""}`);
+    router.replace(
+      `${pathname}${query ? `?${query}` : ""}`,
+      { scroll: false }
+    );
 
     return true;
   }

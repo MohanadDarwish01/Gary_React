@@ -15,6 +15,7 @@ export function FilterPanel({
   title,
   className = "",
   error = "",
+  showApplyButton = true,
 }) {
   const isArabic = locale === "ar";
 
@@ -73,6 +74,7 @@ export function FilterPanel({
           applyLabel={isArabic ? "عرض النتائج" : "Show Results"}
           resetLabel={isArabic ? "إعادة تعيين" : "Reset Filters"}
           onReset={onReset}
+          showApply={showApplyButton}
         />
       </form>
     </section>

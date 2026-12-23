@@ -6,7 +6,9 @@ import "../globals.css";
 import { direction, isLocale, locales } from "@/i18n/config";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { Suspense } from "react";
 
+import "maplibre-gl/dist/maplibre-gl.css";
 // Fonts
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -61,16 +63,25 @@ export default async function LocaleLayout({ children, params }) {
     <html
       lang={lang}
       dir={direction(lang)}
+      data-scroll-behavior="smooth"
       className={`${cairo.variable} ${inter.variable}`}
     >
       <body
-        className={`flex min-h-screen flex-col ${
-          lang === "ar"
+        className={`flex min-h-screen flex-col ${lang === "ar"
             ? "font-[family-name:var(--font-cairo)]"
             : "font-[family-name:var(--font-inter)]"
-        }`}
+          }`}
       >
-        <Header locale={lang} />
+        <Suspense
+          fallback={
+            <div
+              aria-hidden="true"
+              className="h-[80px] w-full lg:h-[90px]"
+            />
+          }
+        >
+          <Header locale={lang} />
+        </Suspense>
 
         <main id="main-content" className="flex-1">
           {children}

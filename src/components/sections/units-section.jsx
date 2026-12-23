@@ -1,7 +1,7 @@
 
-import { UnitCard } from "@/components/cards/unit-card";
 import { Carousel } from "@/components/ui/carousel";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { UnitCard } from "@/features/units/components/unit-card";
 
 export function UnitsSection({
   locale = "ar",

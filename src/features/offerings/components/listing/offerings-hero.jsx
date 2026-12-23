@@ -32,34 +32,44 @@ export function OfferingsHero({ locale = "ar" }) {
 
       {/* Property background */}
       <div className="pointer-events-none absolute inset-y-0 end-0 z-0 w-full md:w-[65%]">
-        <div
-          className="relative h-full w-full"
-          style={{
-            WebkitMaskImage: `linear-gradient(
+
+        {/* Property Background */}
+        <div className="pointer-events-none absolute inset-y-0 end-0 z-0 w-full md:w-[65%]">
+          <div
+            className="relative h-full w-full"
+            style={{
+              WebkitMaskImage: `linear-gradient(
         to ${isArabic ? "right" : "left"},
-        black 35%,
+        #000 0%,
+        #000 35%,
+        rgba(0, 0, 0, 0.85) 55%,
         transparent 100%
       )`,
-            maskImage: `linear-gradient(
+              maskImage: `linear-gradient(
         to ${isArabic ? "right" : "left"},
-        black 35%,
+        #000 0%,
+        #000 35%,
+        rgba(0, 0, 0, 0.85) 55%,
         transparent 100%
       )`,
-          }}
-        >
-          <Image
-            src="/assets/images/footer/footer-bg.png"
-            alt="Real estate properties"
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 65vw"
-            className="object-cover object-center"
-          />
+            }}
+          >
+            <Image
+              src="/assets/images/footer/footer-bg.png"
+              alt=""
+              fill
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 65vw"
+              className={`object-cover ${isArabic ? "object-left-center" : "object-right-center"
+                }`}
+            />
+          </div>
         </div>
+
       </div>
 
       {/* Subtle teal overlay */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[#20AAA6]/10" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-l from-white via-white/50 to-[#20AAA6]/15 rtl:bg-gradient-to-l ltr:bg-gradient-to-r" />
 
 
       {/* Teal overlay on image */}
